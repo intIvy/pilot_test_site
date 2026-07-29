@@ -84,7 +84,6 @@ export default function ProductPage() {
                 the Add to Bag button. The widget targets #ask-ella-anchor.
               */}
               <div id="ella-anchor"></div>
-              //<div id="ella-anchor" style="min-height:96px"></div>
 
               <button className="add-to-bag">Legg i handlekurven</button>
 
