@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
         */}
         <script src="https://ella-widget.onrender.com/ella-widget.js"
         data-api-base="https://sizing-api.onrender.com"
-        data-api-key="oKPQ_eyT6F1riDlhfxtNW37ss2-lmxYKY2udCoPwLaE" defer></script>
+        data-api-key="bE_n8GWVMZh3NCy4LaGBaYBFkQOS7yXdj2KuUlMbZd0" defer></script>
       </body>
     </html>
   );
