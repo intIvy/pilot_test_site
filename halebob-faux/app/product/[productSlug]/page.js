@@ -38,8 +38,10 @@ export default function ProductPage() {
       <Header />
       <main className="pdp" data-product-sku={product.sku} data-product-slug={product.slug}>
         <div className="breadcrumb">
-          <Link href="/">/</Link> &nbsp;
-          <Link href="/">{product.category}</Link>
+          <Link href="/" aria-label="Hjem">⌂</Link>
+          <Link href="/" className="crumb-link">{product.category}</Link>
+          <span>›</span>
+          <span>{product.name}</span>
         </div>
 
         {!ready ? (
@@ -63,11 +65,15 @@ export default function ProductPage() {
               <div className="pdp-price">{product.price}</div>
 
               <div className="size-label">Størrelse</div>
+              <button className="size-chart-link" onClick={() => setShowChart(true)}>
+                Størrelsesdiagram
+              </button>
               <div className="size-row" id="size-selector">
                 {product.sizes.map((s) => (
                   <button
                     key={s}
                     className={`size-btn ${selectedSize === s ? "active" : ""}`}
+                    disabled={(product.unavailable || []).includes(s)}
                     onClick={() => setSelectedSize(s)}
                   >
                     {s}
@@ -75,17 +81,21 @@ export default function ProductPage() {
                 ))}
               </div>
 
-              <button className="size-chart-link" onClick={() => setShowChart(true)}>
-                Størrelsesdiagram
-              </button>
-
               {/*
                 Ask Ella widget mounts here — between the size selector and
                 the Add to Bag button. The widget targets #ask-ella-anchor.
               */}
               <div id="ella-anchor"></div>
 
-              <button className="add-to-bag">Legg i handlekurven</button>
+              <div className="cart-row">
+                <button className="add-to-bag" type="submit">
+                  Legg i handlekurven
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+                </button>
+                <button className="wishlist" aria-label="Legg til i ønskeliste">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg>
+                </button>
+              </div>
 
               <div className="accordion">
                 {Object.entries(product.accordions).map(([title, body]) => (

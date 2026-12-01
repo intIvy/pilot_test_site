@@ -7,22 +7,34 @@ const LOGO =
 export default function Header() {
   return (
     <header className="header">
-      <Link href="/" className="header-logo">
-        <img src={LOGO} alt="Hale Bob" />
-      </Link>
-      <nav className="nav">
-        <div className="dropdown">
-          <button className="dropdown-trigger">Shop ▾</button>
-          <div className="dropdown-menu">
-            {menuLinks.map((m) => (
-              <Link key={m.slug} href={`/product/${m.slug}`}>
-                {m.label}
-              </Link>
-            ))}
+      <div className="announce">NORSK NETTBUTIKK • RASK LEVERING PÅ 2 - 4 VIRKEDAGER</div>
+      <div className="header-bar">
+        <nav className="nav">
+          <Link href="/">Nyheter</Link>
+          <div className="dropdown">
+            <button className="dropdown-trigger">Shop</button>
+            <div className="dropdown-menu">
+              {menuLinks.map((m) => (
+                <Link key={m.slug} href={`/product/${m.slug}`}>
+                  {m.label}
+                </Link>
+              ))}
+            </div>
           </div>
+          <span>Butikker</span>
+          <span>Om oss</span>
+          <span>Nyhetsbrev</span>
+          <span>Lookbook</span>
+        </nav>
+        <Link href="/" className="header-logo">
+          <img src={LOGO} alt="Hale Bob" />
+        </Link>
+        <div className="nav nav-right">
+          <span>Søk</span>
+          <span>Konto</span>
+          <span>Handlekurv</span>
         </div>
-        <span className="account">Konto</span>
-      </nav>
+      </div>
     </header>
   );
 }
