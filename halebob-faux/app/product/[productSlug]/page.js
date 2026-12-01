@@ -65,9 +65,6 @@ export default function ProductPage() {
               <div className="pdp-price">{product.price}</div>
 
               <div className="size-label">Størrelse</div>
-              <button className="size-chart-link" onClick={() => setShowChart(true)}>
-                Størrelsesdiagram
-              </button>
               <div className="size-row" id="size-selector">
                 {product.sizes.map((s) => (
                   <button
@@ -80,6 +77,10 @@ export default function ProductPage() {
                   </button>
                 ))}
               </div>
+
+              <button className="size-chart-link" onClick={() => setShowChart(true)}>
+                Størrelsesdiagram
+              </button>
 
               {/*
                 Ask Ella widget mounts here — between the size selector and

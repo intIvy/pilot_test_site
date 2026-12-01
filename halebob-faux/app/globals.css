@@ -133,7 +133,7 @@ a { color: inherit; text-decoration: none; }
 .pdp-price { font-size: 17px; margin-bottom: 36px; }
 
 .size-label { font-size: 16px; margin-bottom: 10px; }
-.size-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.size-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .size-btn {
   min-width: 56px;
   height: 56px;
@@ -155,8 +155,7 @@ a { color: inherit; text-decoration: none; }
   border: none;
   cursor: pointer;
   padding: 0;
-  margin-bottom: 12px;
-  display: block;
+  margin-bottom: 26px;
 }
 
 .cart-row { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
